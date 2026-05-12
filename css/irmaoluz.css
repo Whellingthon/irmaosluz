@@ -1,0 +1,132 @@
+/* IRMÃO LUZ - CSS OTIMIZADO PARA SEO */
+* { font-family: 'Inter', sans-serif; }
+
+.font-display { font-family: 'Bebas Neue', sans-serif; }
+
+html { 
+    scroll-behavior: smooth; 
+    scroll-padding-top: 80px;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 50%, #C2410C 100%);
+}
+
+.card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover::before {
+    background: linear-gradient(to top, rgba(194,65,12,0.9) 0%, rgba(194,65,12,0.4) 50%, transparent 100%);
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.whatsapp-pulse {
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.counter-number {
+    font-variant-numeric: tabular-nums;
+}
+
+.marquee {
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.nav-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* FAQ Accordion */
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-item.active .faq-content {
+    max-height: 500px;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #C2410C; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #EA580C; }
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #EA580C;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+    .whatsapp-pulse,
+    #backToTopBtn,
+    #mobileMenu,
+    #mobileMenuBtn {
+        display: none !important;
+    }
+    
+    nav {
+        position: static !important;
+    }
+    
+    .hero-gradient {
+        background: #1a1a2e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
