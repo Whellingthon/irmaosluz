@@ -1,90 +1,176 @@
-// FIEL AO CÓDIGO ORIGINAL + MELHORIAS SEO
-
-// Initialize Lucide Icons
+// Inicialização de Ícones Lucide
 lucide.createIcons();
 
-// Mobile Menu Toggle
+// ===== Mobile Menu Toggle =====
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-mobileMenuBtn?.addEventListener('click', () => {
-    const isOpen = !mobileMenu.classList.contains('hidden');
-    mobileMenu.classList.toggle('hidden');
-    mobileMenuBtn.setAttribute('aria-expanded', !isOpen);
+let menuOpen = false;
+
+mobileMenuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', menuOpen);
 });
 
-// Close mobile menu on link click
 document.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
     });
 });
 
-const backToTopBtn = document.getElementById('backToTopBtn');
+// ===== Smooth Scroll Customizado com Easing (Efeito Barra Lateral/Mouse) =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+        
+        if (target) {
+            const targetPosition = target.offsetTop - 80; // Desconto da altura da Navbar
+            const startPosition = window.pageYOffset;
+            const distance = targetPosition - startPosition;
+            const duration = 1000; // Duração da transição
+            let start = null;
 
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        navbar.classList.add('shadow-lg');
-        navbar.classList.remove('shadow-sm');
-    } else {
-        navbar.classList.remove('shadow-lg');
-        navbar.classList.add('shadow-sm');
-    }
-    // Show/hide Back to Top button
-    if (backToTopBtn) {
-        if (window.scrollY > 400) {
-            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-            backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
-        } else {
-            backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
-            backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+            function animation(currentTime) {
+                if (start === null) start = currentTime;
+                const timeElapsed = currentTime - start;
+                const progress = Math.min(timeElapsed / duration, 1);
+                
+                const run = startPosition + distance * easeOutCubic(progress);
+                
+                window.scrollTo(0, run);
+
+                if (timeElapsed < duration) {
+                    requestAnimationFrame(animation);
+                } else {
+                    window.history.pushState(null, '', targetId);
+                }
+            }
+            requestAnimationFrame(animation);
         }
-    }
-});
-
-backToTopBtn?.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
     });
 });
 
-// Counter Animation
+// ===== Navbar Scroll Effect =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 100) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('shadow-sm');
+            } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('shadow-sm');
+    }
+});
+
+// ===== Back to Top Button Visibility =====
+const backToTopBtn = document.getElementById('backToTopBtn');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 600) {
+        backToTopBtn.classList.add('show');
+    } else {
+        backToTopBtn.classList.remove('show');
+    }
+});
+
+// ===== Voltar ao Topo com o Mesmo Easing Suave (Efeito Seta) =====
+backToTopBtn.addEventListener('click', () => {
+    const startPosition = window.pageYOffset;
+    const targetPosition = 0;
+    const distance = targetPosition - startPosition;
+    const duration = 1000;
+    let start = null;
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    function animation(currentTime) {
+        if (start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        const run = startPosition + distance * easeOutCubic(progress);
+        
+        window.scrollTo(0, run);
+
+        if (timeElapsed < duration) {
+            requestAnimationFrame(animation);
+        } else {
+            if (window.location.hash) {
+                window.history.pushState(null, '', window.location.pathname);
+            }
+        }
+    }
+    requestAnimationFrame(animation);
+});
+
+// ===== FAQ Accordion Otimizado =====
+document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = content.classList.contains('open');
+
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+            content.classList.add('open');
+            icon.classList.add('rotated');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    });
+});
+
+// ===== Counter Animation =====
 function animateCounters() {
-    const counters = document.querySelectorAll('.counter-number');
-    counters.forEach(counter => {
+    document.querySelectorAll('.counter-number').forEach(counter => {
         const target = parseInt(counter.getAttribute('data-target'));
         const duration = 2000;
-        const increment = target / (duration / 16);
-        let current = 0;
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                current = target;
-                clearInterval(timer);
+        const start = 0;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(start + (target - start) * eased);
+            
+            counter.textContent = current.toLocaleString('pt-BR');
+            
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
             }
-            counter.textContent = Math.floor(current).toLocaleString('pt-BR');
-        }, 16);
+        }
+        requestAnimationFrame(updateCounter);
     });
 }
 
-// Intersection Observer for fade-in
+// ===== Intersection Observer for Fade-In and Counters =====
+const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            if (entry.target.querySelector('.counter-number')) {
+                animateCounters();
+            }
             observer.unobserve(entry.target);
         }
     });
-}, { threshold: 0.1 });
+}, observerOptions);
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// Start counters when trust badges are visible
-const badgeSection = document.querySelector('.counter-number');
-if (badgeSection) {
+const trustSection = document.querySelector('.counter-number')?.closest('section');
+if (trustSection) {
     const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -93,84 +179,5 @@ if (badgeSection) {
             }
         });
     }, { threshold: 0.3 });
-    const trustSection = badgeSection.closest('section');
-    if (trustSection) counterObserver.observe(trustSection);
+    counterObserver.observe(trustSection);
 }
-
-// FAQ Accordion
-document.querySelectorAll('.faq-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isActive = item.classList.contains('active');
-        
-        // Close all FAQ items
-        document.querySelectorAll('.faq-item').forEach(faq => {
-            faq.classList.remove('active');
-            faq.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
-        });
-        
-        // Toggle current item
-        if (!isActive) {
-            item.classList.add('active');
-            btn.setAttribute('aria-expanded', 'true');
-        }
-    });
-});
-
-// Smooth Scroll Fallback for browsers that don't support scroll-behavior: smooth
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        const targetElement = document.querySelector(targetId);
-        if (!targetElement) return;
-        // Check if native smooth scroll is NOT supported
-        if (!('scrollBehavior' in document.documentElement.style)) {
-            e.preventDefault();
-            const startPosition = window.pageYOffset;
-            const targetPosition = targetElement.getBoundingClientRect().top + startPosition - 80;
-            const distance = targetPosition - startPosition;
-            const duration = 800;
-            let start = null;
-            const easeInOutQuad = (t) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-            const animation = (currentTime) => {
-                if (start === null) start = currentTime;
-                const timeElapsed = currentTime - start;
-                const progress = Math.min(timeElapsed / duration, 1);
-                window.scrollTo(0, startPosition + distance * easeInOutQuad(progress));
-                if (timeElapsed < duration) {
-                    requestAnimationFrame(animation);
-                } else {
-                    window.history.pushState(null, '', targetId);
-                }
-            };
-            requestAnimationFrame(animation);
-        }
-    });
-});
-
-// Track outbound WhatsApp clicks (analytics helper)
-document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-    link.addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-            gtag('event', 'click', {
-                event_category: 'contact',
-                event_label: 'whatsapp',
-                event_action: 'click_to_whatsapp'
-            });
-        }
-    });
-});
-
-// Track phone calls
-document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-    link.addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-            gtag('event', 'click', {
-                event_category: 'contact',
-                event_label: 'phone_call',
-                event_action: 'click_to_call'
-            });
-        }
-    });
-});
