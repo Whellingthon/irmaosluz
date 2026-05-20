@@ -239,9 +239,47 @@
                         <p class="text-sm text-brand-200 mt-2 font-medium">Amanco • Astra • Docol • Vedacit • Viapol • Tramontina • Ilumi • Icasa</p>
                     </div>
                 </div>
-                <div class="hidden lg:block relative float-animation">
-                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=640" alt="Materiais de construção da Vale Construir Mineiros em Aparecida" class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/3]" width="640" height="480" loading="eager">
-                </div>
+               <div class="hidden lg:block relative group" role="region" aria-roledescription="carrossel" aria-label="Imagens da nossa loja e materiais">
+    <div class="overflow-hidden rounded-3xl shadow-2xl aspect-[4/3] relative w-full">
+    <div id="heroCarouselWrapper" class="flex transition-transform duration-700 ease-in-out h-full w-full" style="transform: translateX(0%);">
+        
+        <div class="w-full h-full flex-shrink-0 relative" role="group" aria-roledescription="slide" aria-label="1 de 5">
+            <img src="img/pub1.webp" alt="Materiais de construção da Vale Construir Mineiros em Aparecida" class="w-full h-full object-cover" width="640" height="480" loading="eager">
+        </div>
+
+        <div class="w-full h-full flex-shrink-0 relative" role="group" aria-roledescription="slide" aria-label="2 de 5">
+            <img src="img/pub2.webp" alt="Nosso estoque de ferragens e insumos estruturais em Aparecida" class="w-full h-full object-cover" width="640" height="480" loading="lazy">
+        </div>
+
+        <div class="w-full h-full flex-shrink-0 relative" role="group" aria-roledescription="slide" aria-label="3 de 5">
+            <img src="img/pub3.webp" alt="Showroom de acabamentos e materiais hidráulicos" class="w-full h-full object-cover" width="640" height="480" loading="lazy">
+        </div>
+
+        <div class="w-full h-full flex-shrink-0 relative" role="group" aria-roledescription="slide" aria-label="4 de 5">
+            <img src="img/pub4.webp" alt="Showroom de acabamentos e materiais hidráulicos" class="w-full h-full object-cover" width="640" height="480" loading="lazy">
+        </div>
+
+       
+    </div>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+</div>
+
+    <button id="prevHeroBtn" aria-label="Slide anterior" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-dark-800 w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 focus:opacity-100 z-10">
+        <i data-lucide="chevron-left" class="w-6 h-6" aria-hidden="true"></i>
+    </button>
+    <button id="nextHeroBtn" aria-label="Próximo slide" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-dark-800 w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 focus:opacity-100 z-10">
+        <i data-lucide="chevron-right" class="w-6 h-6" aria-hidden="true"></i>
+    </button>
+
+   <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+    <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white transition-all duration-300" aria-label="Ir para o slide 1" aria-current="true"></button>
+    <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" aria-label="Ir para o slide 2"></button>
+    <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" aria-label="Ir para o slide 3"></button>
+    <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" aria-label="Ir para o slide 4"></button>
+    <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300" aria-label="Ir para o slide 5"></button>
+</div>
+</div>
             </div>
         </section>
 

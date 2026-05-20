@@ -181,3 +181,103 @@ if (trustSection) {
     }, { threshold: 0.3 });
     counterObserver.observe(trustSection);
 }
+
+// ===== Lógica do Carrossel Hero Dinâmico =====
+const carouselWrapper = document.getElementById('heroCarouselWrapper');
+const prevBtn = document.getElementById('prevHeroBtn');
+const nextBtn = document.getElementById('nextHeroBtn');
+const dots = document.querySelectorAll('.hero-dot');
+const slides = carouselWrapper ? carouselWrapper.children : [];
+
+if (carouselWrapper && slides.length > 0) {
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    let carouselInterval;
+
+    function updateCarousel(index) {
+        // Trata os limites dos índices (loop infinito)
+        if (index >= totalSlides) currentSlide = 0;
+        else if (index < 0) currentSlide = totalSlides - 1;
+        else currentSlide = index;
+
+        // Move o wrapper lateralmente com base no slide ativo
+        carouselWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        // Atualiza o estado visual das bolinhas (dots)
+        dots.forEach((dot, i) => {
+            if (i === currentSlide) {
+                dot.classList.remove('bg-white/50');
+                dot.classList.add('bg-white', 'w-6'); // Bolinha ativa fica esticada/destacada
+                dot.setAttribute('aria-current', 'true');
+            } else {
+                dot.classList.remove('bg-white', 'w-6');
+                dot.classList.add('bg-white/50');
+                dot.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    // Função para avançar automaticamente
+    function startAutoSlide() {
+        carouselInterval = setInterval(() => {
+            updateCarousel(currentSlide + 1);
+        }, 5000); // 5000ms = 5 segundos por imagem
+    }
+
+    function resetAutoSlide() {
+        clearInterval(carouselInterval);
+        startAutoSlide();
+    }
+
+    // Ouvintes de evento para os botões direcionais
+    nextBtn.addEventListener('click', () => {
+        updateCarousel(currentSlide + 1);
+        resetAutoSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        updateCarousel(currentSlide - 1);
+        resetAutoSlide();
+    });
+
+    // Ouvintes de evento para as bolinhas (dots)
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            updateCarousel(index);
+            resetAutoSlide();
+        });
+    });
+
+    // Pausa o carrossel se o usuário passar o mouse por cima (melhora a experiência)
+    carouselWrapper.addEventListener('mouseenter', () => clearInterval(carouselInterval));
+    carouselWrapper.addEventListener('mouseleave', startAutoSlide);
+
+    // Inicializa o estado visual das bolinhas e ativa o slider automático
+    updateCarousel(0);
+    startAutoSlide();
+}
+// ===== JavaScript para Redimensionamento Inteligente (Ajuste por Contenção) =====
+window.addEventListener('DOMContentLoaded', () => {
+    const carouselImages = document.querySelectorAll('#heroCarouselWrapper img');
+    
+    carouselImages.forEach(img => {
+        // Remove classes automáticas do Tailwind que possam conflitar
+        img.classList.remove('object-cover');
+        
+        // Aplica estilização inline via JS para garantir prioridade máxima
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'contain'; // Encolhe a foto inteira para caber na caixa
+        img.style.maxHeight = '100%';
+        img.style.maxWidth = '100%';
+        
+        // Opcional: define um fundo escuro idêntico ao tema do site 
+        // para preencher possíveis espaços vazios nas laterais da foto
+        if (img.parentElement) {
+            img.parentElement.style.backgroundColor = '#0f0f23'; 
+            img.parentElement.style.display = 'flex';
+            img.parentElement.style.justifyContent = 'center';
+            img.parentElement.style.alignItems = 'center';
+        }
+    });
+});
